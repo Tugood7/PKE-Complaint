@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta name="description" content="PKE Complaint Admin Panel">
+    <meta name="author" content="PKE Team">
 
-    <title>@yield('title')</title>
+    <title>@yield('title') - Admin PKE</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -23,69 +23,71 @@
     <link href="{{ asset('assets/admin/css/sb-admin-2.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/admin/vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
 
-    <!-- Leaflet CSS -->
+    <!-- Leaflet CSS buat peta -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
 </head>
 
 <body id="page-top">
 
-    <!-- Page Wrapper -->
+    <!-- Pembungkus Halaman -->
     <div id="wrapper">
 
-        <!-- Sidebar -->
+        <!-- Sidebar (Menu Samping) -->
         @include('includes.sidebar')
-        <!-- End of Sidebar -->
+        <!-- Akhir Sidebar -->
 
-        <!-- Content Wrapper -->
+        <!-- Pembungkus Konten Utama -->
         <div id="content-wrapper" class="d-flex flex-column">
 
-            <!-- Main Content -->
+            <!-- Konten Utama -->
             <div id="content">
 
-                <!-- Topbar -->
+                <!-- Topbar (Navigasi Atas) -->
                 @include('includes.topbar')
-                <!-- End of Topbar -->
+                <!-- Akhir Topbar -->
 
-                <!-- Begin Page Content -->
+                <!-- Mulai Konten Halaman -->
                 <div class="container-fluid">
+                    {{-- Alert SweetAlert buat notifikasi --}}
                     @include('sweetalert::alert')
+                    {{-- Di sini isi konten dari tiap halaman bakal muncul --}}
                     @yield('content')
                 </div>
-                <!-- /.container-fluid -->
+                <!-- Akhir Konten Halaman -->
 
             </div>
-            <!-- End of Main Content -->
+            <!-- Akhir Konten Utama -->
 
-            <!-- Footer -->
+            <!-- Footer (Bagian Bawah) -->
             @include('includes.footer')
-            <!-- End of Footer -->
+            <!-- Akhir Footer -->
 
         </div>
-        <!-- End of Content Wrapper -->
+        <!-- Akhir Content Wrapper -->
 
     </div>
-    <!-- End of Page Wrapper -->
+    <!-- Akhir Page Wrapper -->
 
-    <!-- Scroll to Top Button -->
+    <!-- Tombol balik ke atas (Scroll to Top) -->
     <a class="scroll-to-top rounded" href="#page-top">
         <i class="fas fa-angle-up"></i>
     </a>
 
-    <!-- Bootstrap core JavaScript -->
+    <!-- JavaScript dasar Bootstrap Core -->
     <script src="{{ asset('assets/admin/vendor/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/admin/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 
-    <!-- Core plugin JavaScript -->
+    <!-- Plugin Core JavaScript -->
     <script src="{{ asset('assets/admin/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
 
-    <!-- Custom scripts for all pages -->
+    <!-- Script kustom buat semua halaman -->
     <script src="{{ asset('assets/admin/js/sb-admin-2.min.js') }}"></script>
 
-    <!-- Page level plugins -->
+    <!-- Plugin buat grafik (Chart.js) -->
     <script src="{{ asset('assets/admin/vendor/chart.js/Chart.min.js') }}"></script>
 
-    <!-- Page level custom scripts -->
+    <!-- Script kustom buat level halaman -->
     <script src="{{ asset('assets/admin/js/demo/chart-area-demo.js') }}"></script>
     <script src="{{ asset('assets/admin/js/demo/chart-pie-demo.js') }}"></script>
 
@@ -94,10 +96,10 @@
 
     <script src="{{ asset('assets/admin/js/demo/datatables-demo.js') }}"></script>
 
-    <!-- Leaflet JS -->
+    <!-- Leaflet JS buat peta -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Tempat untuk Script Tambahan -->
+    <!-- Wadah buat nambahin script kustom dari halaman tertentu -->
     @yield('script')
 
 </body>

@@ -1,7 +1,7 @@
-<!-- Sidebar -->
+{{-- Sidebar Samping buat Menu Admin --}}
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
-    <!-- Sidebar - Brand -->
+    {{-- Logo dan Nama Brand di Sidebar --}}
     <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
         <div class="sidebar-brand-icon">
             <img src="{{ asset('assets/admin/img/pke_logo.png') }}" alt="" style="width: 60px; height:60px; border-radius: 50%;">
@@ -9,10 +9,10 @@
         <div class="sidebar-brand-text mx-3">Admin <sup>pke</sup></div>
     </a>
 
-    <!-- Divider -->
+    <!-- Divider (Garis Pemisah) -->
     <hr class="sidebar-divider my-0">
 
-    <!-- Nav Item - Dashboard -->
+    {{-- Menu Dashboard --}}
     <li class="nav-item {{ request()->is('admin/dashboard') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('admin.dashboard') }}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
@@ -20,27 +20,37 @@
         </a>
     </li>
 
-    <!-- Nav Item - Data Pegawai -->
-    <li class="nav-item {{ request()->is('admin/resident*') ? 'active' : '' }}">
-        <a class="nav-link" href="{{ route('admin.resident.index') }}">
-            <i class="fas fa-fw fa-table"></i>
-            <span>Data Pegawai</span>
+    {{-- Menu Manajemen Teknisi PKE (Admin) --}}
+    <li class="nav-item {{ request()->routeIs('admin.pegawai.technician') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('admin.pegawai.technician') }}">
+            <i class="fas fa-fw fa-user-gear"></i>
+            <span>Teknisi PKE</span>
         </a>
     </li>
 
-    <!-- Nav Item - Data Kategori -->
-    <li class="nav-item {{ request()->is('admin/category*') ? 'active' : '' }}">
-        <a class="nav-link" href="{{ route('admin.category.index') }}">
+    {{-- Menu Manajemen Pegawai UIR (Resident) --}}
+    <li class="nav-item {{ request()->routeIs('admin.pegawai.resident') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('admin.pegawai.resident') }}">
+            <i class="fas fa-fw fa-users"></i>
+            <span>Pegawai UIR</span>
+        </a>
+    </li>
+
+    {{-- Menu Manajemen Kategori Laporan --}}
+    <li class="nav-item {{ request()->is('admin/kategori*') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('admin.kategori.index') }}">
             <i class="fas fa-fw fa-table"></i>
             <span>Data Kategori</span>
         </a>
     </li>
-    <li class="nav-item {{ request()->is('admin/report*') ? 'active' : '' }}">
-        <a class="nav-link" href="{{ route('admin.report.index') }}">
+
+    {{-- Menu Manajemen Daftar Laporan --}}
+    <li class="nav-item {{ request()->is('admin/laporan*') ? 'active' : '' }}">
+        <a class="nav-link" href="{{ route('admin.laporan.index') }}">
             <i class="fas fa-fw fa-table"></i>
             <span>Data Laporan</span>
         </a>
     </li>
 
 </ul>
-<!-- End of Sidebar -->
+{{-- Batas Akhir Sidebar --}}

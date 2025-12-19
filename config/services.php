@@ -35,4 +35,16 @@ return [
         ],
     ],
 
+    /**
+     * KONFIGURASI LOGIN GOOGLE
+     * ------------------------------------------------
+     * Isinya data rahasia (ID & Secret) biar aplikasi kita 
+     * dapet izin buat nanya ke Google: "Ini beneran akun user saya kan?"
+     */
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
+    ],
+
 ];

@@ -3,7 +3,7 @@
 namespace App\Repositories;
 
 use App\Interfaces\ReportCategoryRepositoryInterface;
-use App\Models\User;
+use App\Models\Pengguna;
 use App\Models\ReportCategory;
 class ReportCategoryRepository implements ReportCategoryRepositoryInterface
 {

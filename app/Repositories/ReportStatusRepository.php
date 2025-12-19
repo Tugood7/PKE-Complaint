@@ -3,7 +3,7 @@
 namespace App\Repositories;
 
 use App\Interfaces\ReportStatusRepositoryInterface;
-use App\Models\User;
+use App\Models\Pengguna;
 use App\Models\ReportStatus;
 class ReportStatusRepository implements ReportStatusRepositoryInterface
 {

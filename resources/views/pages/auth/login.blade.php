@@ -1,5 +1,6 @@
 @extends('layouts.no-nav')
 
+{{-- Judul halaman login --}}
 @section('title', 'Login')
 
 @section('content')
@@ -7,9 +8,10 @@
 <h6 class="text-muted mt-2">Perbaikan Komputer dan Elektronik Universitas Islam Riau</h6>
         <p class="text-muted mt-2">Silahkan masuk untuk melanjutkan</p>
 
+        {{-- Tombol masuk pake google: Kita balikin jadi tombol biasa dulu ya Pak --}}
         <button class="btn btn-primary py-2 w-100 mt-4" type="button">
             <i class="fa-brands fa-google me-2"></i>
-            Masuk dengan Google
+            Masuk dengan Google (Segera Hadir)
         </button>
 
         <div class="d-flex align-items-center mt-2">
@@ -18,6 +20,7 @@
             <hr class="flex-grow-1">
         </div>
 
+        {{-- Form login manual pake email dan password --}}
         <form action="{{route ('login.store')}}" method="POST" class="mt-4">
             @csrf
             <div class="mb-3">
@@ -42,11 +45,13 @@
                 @enderror
             </div>
 
+            {{-- Tombol buat submit login --}}
             <button class="btn btn-primary w-100 mt-2" type="submit" color="primary" id="btn-login">
                 Masuk
             </button>
 
             <div class="d-flex justify-content-between mt-3">
+                {{-- Link kalau belum punya akun mau daftar --}}
                 <a href="{{route('register')}}" class="text-decoration-none text-primary">Belum punya akun?</a>
                 <a href="" class="text-decoration-none text-primary">Lupa
                     Password</a>

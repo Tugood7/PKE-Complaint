@@ -4,7 +4,7 @@ namespace App\Repositories;
 
 use App\Interfaces\ResidentRepositoryInterface;
 use App\Models\Resident;
-use App\Models\User;
+use App\Models\Pengguna;
 
 class ResidentRepository implements ResidentRepositoryInterface
 {
@@ -21,7 +21,7 @@ public function getResidentsById(int $id)
 
     public function createResident(array $data)
     {
-        $user = User::create([
+        $user = Pengguna::create([
             'name'=>$data['name'],
             'email'=>$data['email'],
             'password'=>bcrypt($data['password'])

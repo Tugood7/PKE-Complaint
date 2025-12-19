@@ -50,6 +50,14 @@ class User extends Authenticatable
      */
     public function resident()
     {
-        return $this->hasOne(Resident::class);
+        return $this->hasOne(Resident::class, 'user_id');
+    }
+
+    /**
+     * Alias for resident to match Pengguna model.
+     */
+    public function pegawai()
+    {
+        return $this->resident();
     }
 }

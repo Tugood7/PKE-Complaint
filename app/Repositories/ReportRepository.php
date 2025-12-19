@@ -3,7 +3,7 @@
 namespace App\Repositories;
 
 use App\Interfaces\ReportRepositoryInterface;
-use App\Models\User;
+use App\Models\Pengguna;
 use App\Models\Report;
 use App\Models\ReportCategory;
 use Auth;

@@ -2,17 +2,17 @@
 
 namespace App\Providers;
 
-use App\Interfaces\AuthRepositoryInterface;
-use App\Interfaces\ResidentRepositoryInterface;
-use App\Repositories\AuthRepository;
-use App\Repositories\ResidentRepository;
+use App\Interfaces\AutentikasiRepositoryInterface;
+use App\Interfaces\PegawaiRepositoryInterface;
+use App\Repositories\AutentikasiRepository;
+use App\Repositories\PegawaiRepository;
 use Illuminate\Support\ServiceProvider;
-use App\Interfaces\ReportCategoryRepositoryInterface;
-use App\Repositories\ReportCategoryRepository;
-use App\Interfaces\ReportRepositoryInterface;
-use App\Repositories\ReportRepository;
-use App\Interfaces\ReportStatusRepositoryInterface;
-use App\Repositories\ReportStatusRepository;
+use App\Interfaces\KategoriLaporanRepositoryInterface;
+use App\Repositories\KategoriLaporanRepository;
+use App\Interfaces\LaporanRepositoryInterface;
+use App\Repositories\LaporanRepository;
+use App\Interfaces\StatusLaporanRepositoryInterface;
+use App\Repositories\StatusLaporanRepository;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -22,35 +22,27 @@ class RepositoryServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
-            AuthRepositoryInterface::class,
-            AuthRepository::class
+            AutentikasiRepositoryInterface::class,
+            AutentikasiRepository::class
         );
         $this->app->bind(
-            ResidentRepositoryInterface::class,
-            ResidentRepository::class
+            PegawaiRepositoryInterface::class,
+            PegawaiRepository::class
         );
 
         $this->app->bind(
-            ReportCategoryRepositoryInterface::class,
-            ReportCategoryRepository::class
+            KategoriLaporanRepositoryInterface::class,
+            KategoriLaporanRepository::class
         );
 
         $this->app->bind(
-            ReportRepositoryInterface::class,
-            ReportRepository::class
+            LaporanRepositoryInterface::class,
+            LaporanRepository::class
         );
 
         $this->app->bind(
-            ReportStatusRepositoryInterface::class,
-            ReportStatusRepository::class
+            StatusLaporanRepositoryInterface::class,
+            StatusLaporanRepository::class
         );
-    }
-
-    /**
-     * Bootstrap services.
-     */
-    public function boot(): void
-    {
-        //
     }
 }

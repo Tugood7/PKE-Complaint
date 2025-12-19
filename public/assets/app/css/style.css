@@ -242,53 +242,145 @@ textarea.form-control {
     font-size: 1.5rem;
 }
 
+/* [PREMIUM] Header Navigasi Atas */
 .header-nav {
     display: flex;
-    align-items: center;
+    flex-direction: column; /* Biar bisa numpuk ke bawah */
     position: fixed;
     top: 0;
-    left: 0;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
     width: 100%;
-    z-index: 999;
-    background-color: #FFF;
-    padding: 1rem 1rem;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    max-width: 480px; 
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 0.8rem 1.2rem; /* Kurangi padding dikit biar gak kegedean */
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05); 
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.header-nav img {
-    width: 24px;
-    height: 24px;
+/* [SULTAN] Animasi Teks Berjalan (Marquee) */
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-top: 5px;
+    background: rgba(22, 117, 43, 0.05); /* Kasih background tipis biar mewah */
+    padding: 4px 0;
+    border-radius: 4px;
 }
 
-.header-nav h1 {
-    font-size: 1rem;
+.marquee-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 15s linear infinite;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+@keyframes marquee {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+}
+
+/* Pembungkus Konten biar gak ketutup Navbar Fixed */
+.content-wrapper {
+    padding-top: 90px !important; /* Kita kurangi biar gak kejauhan Pak! */
+}
+
+/* Judul Seksi (Kategori, Pengaduan, dll) */
+.section-header {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #344054;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header a {
+    font-size: 0.8rem;
     font-weight: 500;
-    margin-left: 1rem;
+    color: var(--primary);
+    text-decoration: none;
 }
 
-.floating-button-container {
+/* [PREMIUM] Navigasi Bawah (Floating Dock) */
+.nav-mobile {
+    background-color: #FFF;
     position: fixed;
-    bottom: 35px;
-    /* Sesuaikan dengan posisi vertikal yang diinginkan */
+    bottom: 20px; /* Melayang biar keren parah */
     left: 50%;
     transform: translateX(-50%);
     z-index: 999;
-    background-color: white !important;
-    padding: 0.5rem;
-    border-radius: 50%;
+    width: 90%;
+    max-width: 440px;
+    padding: 0.8rem 0.5rem;
+    box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.15); /* Bayangan mantap */
+    justify-content: space-around;
+    border-radius: 25px; /* Super rounded */
+    border: 1px solid rgba(22, 117, 43, 0.1);
+    align-items: center;
+}
+
+@media (max-width: 480px) {
+    .nav-mobile {
+        width: 92%;
+    }
+}
+
+.nav-mobile a {
+    display: flex;
+    flex-direction: column;
+    color: #98A2B3;
+    text-decoration: none !important;
+    align-items: center;
+    font-size: 0.65rem;
+    font-weight: 500;
+    gap: 0.3rem;
+    transition: all 0.3s ease;
+}
+
+.nav-mobile a.active {
+    color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.nav-mobile a i {
+    font-size: 1.3rem;
+}
+
+.nav-mobile a.active i {
+    filter: drop-shadow(0px 4px 8px rgba(22, 117, 43, 0.3));
+}
+
+/* Tombol Kamera yang Melayang */
+.floating-button-container {
+    position: fixed;
+    bottom: 45px; /* Naruhnya pas di tengah dock */
+    left: 50%;
+    transform: translateX(-50%);
     z-index: 1050;
+    background-color: transparent !important;
+    padding: 0;
 }
 
 .floating-button {
-    background-color: var(--primary);
-    color: #fff;
-    border: none;
-    border-radius: 50%;
     width: 60px;
     height: 60px;
-    font-size: 18px;
-    cursor: pointer;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #16752B 0%, #045d17 100%);
+    border: 5px solid #f7f7f7;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0px 8px 20px rgba(22, 117, 43, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .floating-button::before {
@@ -322,34 +414,48 @@ textarea.form-control {
 .category {
     display: flex;
     flex-direction: column;
-    gap: .5rem;
     align-items: center;
     justify-content: center;
-    text-decoration: none;
+    text-decoration: none !important;
     color: #344054;
-    width: 60px;
+    /* Kita buang width fixed biar dia adaptif nge-fit container (justify-content-between) */
+    transition: all 0.2s ease;
+}
+
+.category:active {
+    transform: scale(0.95); /* Menciut dikit pas diklik biar berasa pencetnya */
 }
 
 .category .icon {
     width: 60px;
     height: 60px;
-    border-radius: 50%;
-    background-color: #FAFAFA;
-    border: 1px solid #10101025;
+    border-radius: 18px; /* Lebih ke arah squircle (kotak membulat) biar modern */
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.03);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.6rem;
+    transition: all 0.3s ease;
+}
+
+.category:hover .icon {
+    border-color: var(--primary);
+    box-shadow: 0px 8px 15px rgba(22, 117, 43, 0.1);
 }
 
 .category .icon img {
-    width: 25px;
-    height: 25px;
+    width: 38px; /* Ini dia Pak, kita gedein biar GAGAH! */
+    height: 38px;
+    object-fit: contain;
 }
 
 .category p {
-    font-size: 0.7rem;
+    font-size: 11px; /* Ukuran pas buat label */
+    font-weight: 500;
     text-align: center;
+    color: #475467;
 }
 
 #video-webcam {
@@ -662,6 +768,16 @@ textarea.form-control {
     object-fit: cover;
 }
 
+/* [BARU] Biar foto di pengaturan akun tampil makin kece dan besar */
+.avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
 .profile-stats {
     border-radius: 1rem;
 }
@@ -669,4 +785,23 @@ textarea.form-control {
 .profile-stats .card-title {
     font-size: 24px;
     font-weight: 600;
+}
+
+/* [SULTAN] Style khusus buat kartu Vicon biar makin kece */
+.vicon-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vicon-card:active {
+    transform: scale(0.98);
+}
+
+.vicon-icon-box {
+    background: rgba(255, 255, 255, 0.2); /* Transparan elit, bukan kotak putih kaku */
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
