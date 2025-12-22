@@ -33,8 +33,41 @@ class LaporanAdminController extends Controller
     public function index()
     {
         $reports = $this->laporanRepository->ambilSemuaLaporan();
+        
+        // Ambil daftar teknisi buat dropdown penugasan (Khusus buat Kasubag/Root Admin nanti di view)
+        $technicians = $this->pegawaiRepository->ambilPegawaiBerdasarkanPeran('admin');
 
-        return view('pages.admin.laporan.index', compact('reports'));
+        return view('pages.admin.laporan.index', compact('reports', 'technicians'));
+    }
+
+    /**
+     * [BARU] Tugas dari Kasubag: Nunjuk teknisi buat ngerjain laporan
+     */
+    public function assign(Request $request, $id)
+    {
+        $request->validate([
+            'assigned_to' => 'required|exists:residents,id'
+        ]);
+
+        $report = \App\Models\Laporan::findOrFail($id);
+        $report->update(['assigned_to' => $request->assigned_to]);
+
+        // [PENTING] Ambil data teknisi dari database buat dapet User ID-nya
+        $teknisi = \App\Models\Pegawai::with('user')->findOrFail($request->assigned_to);
+
+        // Kirim notifikasi ke teknisi yang ditunjuk
+        \App\Models\Notifikasi::create([
+            'user_id' => $teknisi->user->id,
+            'title' => 'Tugas Baru!',
+            'message' => 'Anda ditugaskan oleh Kasubag untuk menangani laporan: ' . $report->title,
+            'type' => 'assignment',
+            'related_id' => $report->id,
+            'is_read' => false,
+            'is_alerted' => false, // Paksa false biar alert-nya muncul
+        ]);
+
+        Swal::toast('Teknisi berhasil ditugaskan', 'success');
+        return redirect()->back();
     }
 
     // Halaman buat admin bikin laporan manual (kalau perlu)

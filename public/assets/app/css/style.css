@@ -196,21 +196,7 @@ textarea.form-control {
     width: 20rem !important;
 }
 
-.nav-mobile {
-    background-color: #FFF;
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 999;
-    width: 480px;
-    padding: 1rem 0rem;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
-    justify-content: space-between;
-    gap: -50px !important;
-    border-top-left-radius: 1rem;
-    border-top-right-radius: 1rem;
-}
+/* [DIBUANG] Kita pake yang di bawah aja biar gak dobel */
 
 @media (max-width: 480px) {
     .nav-mobile {
@@ -308,21 +294,24 @@ textarea.form-control {
     text-decoration: none;
 }
 
-/* [PREMIUM] Navigasi Bawah (Floating Dock) */
+/* [PREMIUM] Navigasi Bawah - Gaya Flush (Gak Melayang Lagi) */
 .nav-mobile {
     background-color: #FFF;
     position: fixed;
-    bottom: 20px; /* Melayang biar keren parah */
+    bottom: 0; /* Pas nempel di bawah Pak! */
     left: 50%;
     transform: translateX(-50%);
     z-index: 999;
-    width: 90%;
-    max-width: 440px;
-    padding: 0.8rem 0.5rem;
-    box-shadow: 0px 10px 40px rgba(0, 0, 0, 0.15); /* Bayangan mantap */
+    width: 100%; /* Full width buat container mobile */
+    max-width: 480px;
+    padding: 0.6rem 0.5rem;
+    box-shadow: 0px -4px 20px rgba(0, 0, 0, 0.05); /* Bayangan halus ke atas */
+    display: flex;
     justify-content: space-around;
-    border-radius: 25px; /* Super rounded */
-    border: 1px solid rgba(22, 117, 43, 0.1);
+    border-top-left-radius: 20px; /* Lengkung atas aja */
+    border-top-right-radius: 20px;
+    border: none;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
     align-items: center;
 }
 
@@ -360,7 +349,7 @@ textarea.form-control {
 /* Tombol Kamera yang Melayang */
 .floating-button-container {
     position: fixed;
-    bottom: 45px; /* Naruhnya pas di tengah dock */
+    bottom: 25px; /* Sesuaikan biar pas di lengkungan */
     left: 50%;
     transform: translateX(-50%);
     z-index: 1050;

@@ -8,6 +8,7 @@ use App\Http\Requests\SimpanPegawaiRequest;
 use App\Http\Requests\UpdatePegawaiRequest;
 use RealRashid\SweetAlert\Facades\Alert as Swal;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 
 // Controller buat Admin buat ngatur data-data Pegawai
 class PegawaiController extends Controller
@@ -17,6 +18,12 @@ class PegawaiController extends Controller
     public function __construct(PegawaiRepositoryInterface $pegawaiRepository)
     {
         $this->pegawaiRepository = $pegawaiRepository;
+    }
+
+    // Helper buat ngecek apakah dia Admin Root
+    private function isRootAdmin()
+    {
+        return Auth::user()->email === 'admin@pke.com';
     }
 
     // Method index bawaan Resource (sekarang jadi pengalihan saja biar gak error)
@@ -46,14 +53,22 @@ class PegawaiController extends Controller
     }
 
     // Halaman buat nambah pegawai baru
-    public function create(): \Illuminate\View\View
+    public function create(): \Illuminate\View\View|\Illuminate\Http\RedirectResponse
     {
+        if (!$this->isRootAdmin()) {
+            Swal::toast('Hanya Admin Utama yang bisa menambah data', 'error');
+            return redirect()->back();
+        }
         return view('pages.admin.pegawai.create');
     }
 
     // Fungsi buat simpen data pegawai baru
     public function store(SimpanPegawaiRequest $request): \Illuminate\Http\RedirectResponse
     {
+        if (!$this->isRootAdmin()) {
+            Swal::toast('Akses Ditolak', 'error');
+            return redirect()->back();
+        }
         $data = $request->validated();
 
         // Kalau ada upload foto profil (avatar)
@@ -87,8 +102,12 @@ class PegawaiController extends Controller
     }
 
     // Halaman buat ngedit data pegawai
-    public function edit(int $id): \Illuminate\View\View
+    public function edit(int $id): \Illuminate\View\View|\Illuminate\Http\RedirectResponse
     {
+        if (!$this->isRootAdmin()) {
+            Swal::toast('Hanya Admin Utama yang bisa mengubah data ini', 'error');
+            return redirect()->back();
+        }
         $resident = $this->pegawaiRepository->ambilPegawaiPakeId($id);
 
         return view('pages.admin.pegawai.edit', compact('resident'));
@@ -97,6 +116,10 @@ class PegawaiController extends Controller
     // Fungsi buat beneran update data pegawai di database
     public function update(UpdatePegawaiRequest $request, int $id)
     {
+        if (!$this->isRootAdmin()) {
+            Swal::toast('Akses Ditolak', 'error');
+            return redirect()->back();
+        }
         $resident = $this->pegawaiRepository->ambilPegawaiPakeId($id);
         
         if (!$resident) {
@@ -134,6 +157,10 @@ class PegawaiController extends Controller
     // Fungsi buat hapus data pegawai
     public function destroy(int $id): \Illuminate\Http\RedirectResponse
     {
+        if (!$this->isRootAdmin()) {
+            Swal::toast('Hanya Admin Utama yang bisa menghapus data', 'error');
+            return redirect()->back();
+        }
         $resident = $this->pegawaiRepository->ambilPegawaiPakeId($id);
 
         if (!$resident) {

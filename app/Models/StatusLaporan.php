@@ -27,4 +27,10 @@ class StatusLaporan extends Model
     {
         return $this->belongsTo(Laporan::class, 'report_id');
     }
+
+    // Alias buat laporan, biar gak error kalo dipanggil pake 'report'
+    public function report()
+    {
+        return $this->laporan();
+    }
 }

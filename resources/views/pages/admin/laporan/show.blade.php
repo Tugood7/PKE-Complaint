@@ -42,6 +42,21 @@
                     <td>Deskripsi Laporan</td>
                     <td>{{ $report->description }}</td>
                 </tr>
+                {{-- [BARU] Biar tau siapa yang ngerjain --}}
+                <tr>
+                    <td>Petugas yang Menangani</td>
+                    <td>
+                        @if($report->teknisi)
+                            <span class="badge badge-primary px-3 py-2">
+                                <i class="fa-solid fa-user-check me-1"></i> {{ $report->teknisi->user->name }}
+                            </span>
+                        @else
+                            <span class="badge badge-secondary px-3 py-2">
+                                <i class="fa-solid fa-user-slash me-1"></i> Belum ditugaskan
+                            </span>
+                        @endif
+                    </td>
+                </tr>
                 {{-- [BARU] Waktu Kejadian: Biar teknisi tau kapan tepatnya masalah ini ada --}}
                 <tr>
                     <td>Waktu Kejadian</td>

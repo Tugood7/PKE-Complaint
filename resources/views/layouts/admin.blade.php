@@ -14,6 +14,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Custom fonts for this template -->
     <link href="{{ asset('assets/admin/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
@@ -101,6 +102,32 @@
 
     <!-- Wadah buat nambahin script kustom dari halaman tertentu -->
     @yield('script')
+
+    {{-- [FITUR ALERT TUGAS BARU] Muncul popup kalau teknisi dapet tugas dari Kasubag --}}
+    @if(isset($newAssignment) && $newAssignment)
+    <script>
+        $(document).ready(function() {
+            Swal.fire({
+                title: '🔔 {{ $newAssignment->title }}',
+                text: '{{ $newAssignment->message }}',
+                icon: 'info',
+                confirmButtonColor: '#16752B',
+                confirmButtonText: '<i class="fa fa-eye"></i> Lihat Laporan',
+                showCancelButton: true,
+                cancelButtonText: 'Tutup',
+                backdrop: `rgba(22, 117, 43, 0.2)`
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "{{ url('/admin/laporan/' . $newAssignment->related_id) }}";
+                }
+            });
+        });
+    </script>
+    @php
+        // Tandai sudah muncul alert-nya biar gak nongol terus tiap refresh
+        $newAssignment->update(['is_alerted' => true]);
+    @endphp
+    @endif
 
 </body>
 

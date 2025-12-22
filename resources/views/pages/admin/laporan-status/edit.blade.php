@@ -5,11 +5,11 @@
 
 @section('content')
 {{-- Balik ke detail laporan --}}
-<a href="{{route('admin.laporan.show', $status->report->id)}}" class="btn btn-danger mb-3">Kembali</a>
+<a href="{{route('admin.laporan.show', $status->laporan->id)}}" class="btn btn-danger mb-3">Kembali</a>
 
 <div class="card shadow mb-4">
     <div class="card-header py-3">
-        <h6 class="m-0 font-weight-bold text-primary">Edit Data Progress Laporan : {{ $status->report->code }}</h6>
+        <h6 class="m-0 font-weight-bold text-primary">Edit Data Progress Laporan : {{ \Carbon\Carbon::parse($status->laporan->created_at)->translatedFormat('d F Y') }}</h6>
     </div>
     <div class="card-body">
         {{-- Form edit progress, pake PUT method --}}
@@ -17,10 +17,10 @@
             @csrf
             @method('PUT')
             {{-- Hidden ID laporan --}}
-            <input type="hidden" name="report_id" value="{{ $status->report->id }}">
+            <input type="hidden" name="report_id" value="{{ $status->laporan->id }}">
 
             {{-- [LOGIC BARU] Gak usah ganti-ganti gambar kalau Vicon Pak/Bu --}}
-            @if($status->report->kategoriLaporan->name !== 'Vicon')
+            @if($status->laporan->kategoriLaporan->name !== 'Vicon')
                 <div class="form-group">
                     <label for="image">Ganti Bukti Pengerjaan (Kosongkan jika tidak ingin ganti)</label>
                     <input type="file" class="form-control @error ('image') is-invalid @enderror" id="image" name="image">

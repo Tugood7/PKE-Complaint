@@ -13,6 +13,11 @@
     {{-- Font Awesome buat ikon-ikon --}}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     
+    {{-- [PWA] Buat biar bisa di-install jadi Aplikasi (APK) --}}
+    <link rel="manifest" href="{{ asset('manifest.json') }}">
+    <meta name="theme-color" content="#16752B">
+    <link rel="apple-touch-icon" href="{{ asset('assets/admin/img/pke_logo.png') }}">
+    
     {{-- SweetAlert2 buat nampilin alert yang cakep --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
@@ -106,6 +111,41 @@
         crossorigin="anonymous"></script>
     {{-- Tempat buat script tambahan tiap halaman --}}
     @yield('scripts')
+
+    {{-- [PWA] Register Service Worker --}}
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/service-worker.js').then(function(registration) {
+                    console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                }, function(err) {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+    {{-- [FITUR ALERT TUGAS BARU] Muncul popup kalau teknisi dapet tugas dari Kasubag --}}
+    @if(isset($newAssignment) && $newAssignment)
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            Swal.fire({
+                title: '🔔 {{ $newAssignment->title }}',
+                text: '{{ $newAssignment->message }}',
+                icon: 'info',
+                confirmButtonColor: '#16752B',
+                confirmButtonText: 'Lihat Detail',
+                showCancelButton: true,
+                cancelButtonText: 'Tutup'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "{{ route('admin.laporan.show', $newAssignment->related_id) }}";
+                }
+            });
+        });
+    </script>
+    @php
+        $newAssignment->update(['is_alerted' => true]);
+    @endphp
+    @endif
 </body>
 
 </html>

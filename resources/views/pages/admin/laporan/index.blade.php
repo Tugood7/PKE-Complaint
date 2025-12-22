@@ -19,11 +19,12 @@
                     <thead>
                         <tr>
                             <th>No</th>
-                            <th>Kode Laporan</th>
+                            <th>Tanggal Laporan</th>
                             <th>Pelapor</th>
                             <th>Kategori Laporan</th>
                             <th>Judul Laporan</th>
-                            <th>Bukti Laporan</th>
+                            <th>Petugas (Teknisi)</th>
+                            <th>Bukti</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
@@ -32,20 +33,54 @@
                         @foreach($reports as $report)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
-                            <td>{{ $report->code}}</td>
+                            <td>{{ \Carbon\Carbon::parse($report->created_at)->translatedFormat('d F Y') }}</td>
                             {{-- Kita pake relasi ke pegawai (yang sebelumnya resident) --}}
-                            <td>{{ optional(optional($report->pegawai)->user)->name ?? 'Tidak ada pelapor' }}</td>
+                             <td>
+                                {{ optional(optional($report->pegawai)->user)->name ?? 'Tidak ada pelapor' }}
+                                @if(optional($report->pegawai)->unit)
+                                    <br><small class="text-muted">({{ $report->pegawai->unit }})</small>
+                                @endif
+                            </td>
                             {{-- Relasi ke kategori laporan --}}
                             <td>{{ $report->kategoriLaporan->name}}</td>
                             <td>{{ $report->title}}</td>
                             <td>
-                                {{-- Tampilin foto buktinya (Kalau Vicon cukup ikon aja) --}}
+                                @php
+                                    $isRoot = Auth::user()->email === 'admin@pke.com';
+                                    $isLeader = optional(Auth::user()->pegawai)->is_leader;
+                                @endphp
+
+                                @if($isRoot || $isLeader)
+                                    <form action="{{ route('admin.laporan.assign', $report->id) }}" method="POST">
+                                        @csrf
+                                        <select name="assigned_to" class="form-control form-control-sm border-primary" onchange="this.form.submit()">
+                                            <option value="" selected disabled>-- Pilih Teknisi --</option>
+                                            @foreach($technicians as $tech)
+                                                <option value="{{ $tech->id }}" {{ $report->assigned_to == $tech->id ? 'selected' : '' }}>
+                                                    {{ $tech->user->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </form>
+                                @else
+                                    @if($report->teknisi)
+                                        <span class="badge badge-primary px-2 py-1">
+                                            <i class="fa-solid fa-user-gear me-1"></i> {{ $report->teknisi->user->name }}
+                                        </span>
+                                    @else
+                                        <span class="badge badge-secondary px-2 py-1">
+                                            <i class="fa-solid fa-clock me-1"></i> Menunggu Penugasan
+                                        </span>
+                                    @endif
+                                @endif
+                            </td>
+                            <td>
                                 @if($report->kategoriLaporan->name === 'Vicon')
                                     <span class="badge badge-success px-2 py-1">
                                         <i class="fa-solid fa-video me-1"></i> Vicon
                                     </span>
                                 @else
-                                    <img src="{{ asset('storage/' . $report->image) }}" alt="image" width="100">
+                                    <img src="{{ asset('storage/' . $report->image) }}" alt="image" width="70" class="rounded shadow-sm">
                                 @endif
                             </td>
                             <td>

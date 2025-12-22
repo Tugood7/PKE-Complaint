@@ -16,18 +16,34 @@
         <div class="card-body">
             <table class="table table-bordered">
                 <tr>
-                    <td>Nama</td>
+                    <td class="font-weight-bold" style="width: 30%;">Nama</td>
                     <td>{{$resident->user->name}}</td>
                 </tr>
                 <tr>
-                    <td>Email</td>
+                    <td class="font-weight-bold">Email</td>
                     <td>{{$resident->user->email}}</td>
                 </tr>
                 <tr>
-                    <td>Foto Profile</td>
+                    <td class="font-weight-bold">Unit / Divisi</td>
+                    <td>{{$resident->unit ?? '-'}}</td>
+                </tr>
+                <tr>
+                    <td class="font-weight-bold">Jabatan</td>
+                    <td>{{$resident->position ?? '-'}}</td>
+                </tr>
+                <tr>
+                    <td class="font-weight-bold">Bio / Profil Singkat</td>
+                    <td>{{$resident->bio ?? '-'}}</td>
+                </tr>
+                <tr>
+                    <td class="font-weight-bold">Foto Profile</td>
                     <td>
                         {{-- Tampilin foto profil agak gedean dikit --}}
-                        <img src="{{asset('storage/' . $resident->avatar)}}" alt="avatar" width="300">
+                        @if($resident->avatar)
+                            <img src="{{asset('storage/' . $resident->avatar)}}" alt="avatar" class="img-thumbnail" width="300">
+                        @else
+                            <img src="{{asset('assets/admin/img/undraw_profile.svg')}}" alt="avatar" class="img-thumbnail" width="200">
+                        @endif
                     </td>
                 </tr>
             </table>

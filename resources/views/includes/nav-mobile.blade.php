@@ -21,10 +21,16 @@
         <div></div>
         <div></div>
         <div></div>
-        {{-- Menu Notifikasi (kalau ada) --}}
-        <a href="" class="">
+        {{-- Menu Notifikasi (Update Berjalan) --}}
+        <a href="{{ route('notifications.index') }}" class="{{ request()->routeIs('notifications.index') ? 'active' : '' }} position-relative">
             <i class="fas fa-bell"></i>
             Notifikasi
+            @if(isset($unreadNotificationsCount) && $unreadNotificationsCount > 0)
+                <span class="position-absolute badge rounded-pill bg-danger" 
+                      style="font-size: 7px; top: -2px; left: 55%; transform: translateX(-20%); padding: 3px 5px;">
+                    {{ $unreadNotificationsCount > 99 ? '99+' : $unreadNotificationsCount }}
+                </span>
+            @endif
         </a>
         @auth
         {{-- Menu Profil kalau sudah masuk --}}

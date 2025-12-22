@@ -19,6 +19,7 @@ class Pegawai extends Model
         'position', // [BARU] Jabatan (Kasubag, Teknisi, dll)
         'bio',      // [BARU] Deskripsi singkat personil
         'is_pke',   // [BARU] Penanda dia personil PKE
+        'is_leader', // [BARU] Penanda dia Kasubag (bisa bagi tugas)
     ];
 
     // Hubungan: satu akun pegawai nyambung ke satu akun login

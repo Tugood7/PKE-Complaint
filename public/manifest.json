@@ -1,0 +1,24 @@
+{
+    "name": "PKE Complaint System",
+    "short_name": "PKE Complaint",
+    "description": "Sistem Pelaporan Masalah Pusat Komputer & Elektronik (PKE)",
+    "start_url": "/",
+    "background_color": "#ffffff",
+    "theme_color": "#16752B",
+    "display": "standalone",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "assets/admin/img/pke_logo.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "assets/admin/img/pke_logo.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

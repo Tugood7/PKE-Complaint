@@ -121,6 +121,17 @@
                                     </div>
                                 </div>
 
+                                @if(Auth::user()->email === 'admin@pke.com')
+                                <div class="form-group">
+                                    <div class="custom-control custom-checkbox">
+                                        <input type="hidden" name="is_leader" value="0">
+                                        <input type="checkbox" class="custom-control-input" id="is_leader" name="is_leader" value="1" 
+                                        {{ old('is_leader') ? 'checked' : '' }}>
+                                        <label class="custom-control-label text-danger font-weight-bold" for="is_leader">Jadikan Kasubag / Leader (Bisa Bagi Tugas)</label>
+                                    </div>
+                                </div>
+                                @endif
+
                                 <button type="submit" class="btn btn-primary mt-3">Submit Data</button>
                             </form>
                         </div>

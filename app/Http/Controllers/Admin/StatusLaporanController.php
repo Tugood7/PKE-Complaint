@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert as Swal;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Requests\UpdateStatusLaporanRequest;
+use App\Models\Notifikasi;
 
 // Controller buat Admin nge-update status/progres dari suatu laporan
 class StatusLaporanController extends Controller
@@ -38,12 +39,34 @@ class StatusLaporanController extends Controller
         // Cari dulu laporan mana yang mau diupdate
         $report = $this->laporanRepository->ambilLaporanPakeId($reportId);
         
+        // [FITUR KASUBAG] Cek apakah dia boleh ngerjain laporan ini
+        $isRoot = auth()->user()->email === 'admin@pke.com';
+        $isLeader = optional(auth()->user()->pegawai)->is_leader;
+        $isAssigned = $report->assigned_to == auth()->user()->pegawai->id;
+
+        if (!$isRoot && !$isLeader && !$isAssigned) {
+            Swal::toast('Maaf, Laporan ini ditugaskan ke teknisi lain.', 'warning');
+            return redirect()->back();
+        }
+
         return view('pages.admin.laporan-status.create', compact('report'));
     }
 
     // Simpan progres baru
     public function store(SimpanStatusLaporanRequest $request)
     {
+        $report = $this->laporanRepository->ambilLaporanPakeId($request->report_id);
+        
+        // [FITUR KASUBAG] Cek apakah dia boleh ngerjain laporan ini
+        $isRoot = auth()->user()->email === 'admin@pke.com';
+        $isLeader = optional(auth()->user()->pegawai)->is_leader;
+        $isAssigned = $report->assigned_to == auth()->user()->pegawai->id;
+
+        if (!$isRoot && !$isLeader && !$isAssigned) {
+            Swal::toast('Akses Ditolak: Anda bukan teknisi yang ditunjuk.', 'error');
+            return redirect()->back();
+        }
+
         $data = $request->validated();
         
         // Kalau ada bukti foto progresnya
@@ -53,12 +76,25 @@ class StatusLaporanController extends Controller
         
         // [BARU] Kalau teknisi kasih link zoom, kita simpan ke data laporannya
         if ($request->vicon_link) {
-            $report = $this->laporanRepository->ambilLaporanPakeId($request->report_id);
             $report->vicon_link = $request->vicon_link;
             $report->save();
         }
         
         $this->statusLaporanRepository->buatStatusLaporan($data);   
+
+        // [BARU] Kirim Notifikasi ke User yang buat laporan
+        $report = $this->laporanRepository->ambilLaporanPakeId($request->report_id);
+        if ($report && $report->pegawai) {
+            $statusText = ($request->status == 'delivered') ? 'Diterima' : (($request->status == 'progress') ? 'Sedang Diproses' : (($request->status == 'completed') ? 'Selesai' : 'Ditolak'));
+            
+            Notifikasi::create([
+                'user_id' => $report->pegawai->user_id,
+                'title' => 'Update Status Laporan: ' . $statusText,
+                'message' => 'Laporan Anda dengan judul "' . $report->title . '" sekarang berstatus: ' . $statusText . '. Pesan: ' . ($request->description ?? '-'),
+                'type' => 'status_update',
+                'related_id' => $report->id,
+            ]);
+        }
 
         Swal::toast('Data Progress Laporan Berhasil Ditambahkan', 'success')
             ->position('top-end')
@@ -91,6 +127,20 @@ class StatusLaporanController extends Controller
         }
 
         $this->statusLaporanRepository->updateStatusLaporan($id, $data);
+
+        // [BARU] Kirim Notifikasi Update kalau statusnya berubah
+        $report = $this->laporanRepository->ambilLaporanPakeId($request->report_id);
+        if (isset($data['status']) && $report && $report->pegawai) {
+            $statusText = ($data['status'] == 'delivered') ? 'Diterima' : (($data['status'] == 'progress') ? 'Sedang Diproses' : (($data['status'] == 'completed') ? 'Selesai' : 'Ditolak'));
+            
+            Notifikasi::create([
+                'user_id' => $report->pegawai->user_id,
+                'title' => 'Perubahan Status Laporan: ' . $statusText,
+                'message' => 'Status laporan Anda "' . $report->title . '" telah diperbarui menjadi: ' . $statusText,
+                'type' => 'status_update',
+                'related_id' => $report->id,
+            ]);
+        }
 
         Swal::toast('Data Progress Laporan Berhasil Diubah', 'success')
             ->position('top-end')

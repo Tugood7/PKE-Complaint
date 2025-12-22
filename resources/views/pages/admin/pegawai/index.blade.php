@@ -6,7 +6,10 @@
 @section('content')
 <div class="container-fluid">
     {{-- Tombol buat nambah pegawai baru --}}
-    <a href="{{route('admin.pegawai.create')}}" class="btn btn-primary mb-3">Tambah Data</a>
+    {{-- Tombol buat nambah pegawai baru (Hanya Root) --}}
+    @if(Auth::user()->email === 'admin@pke.com')
+        <a href="{{route('admin.pegawai.create')}}" class="btn btn-primary mb-3">Tambah Data</a>
+    @endif
 
     {{-- Kartu buat nampilin tabel daftar pegawai --}}
     <div class="card shadow mb-4">
@@ -46,19 +49,21 @@
                                 @endif
                             </td>
                             <td>
-                                {{-- Tombol Edit --}}
-                                <a href="{{route('admin.pegawai.edit', $resident->id)}}" 
-                                class="btn btn-warning btn-sm">Edit</a>  
-                                
                                 {{-- Tombol liat detail --}}
                                 <a href="{{route('admin.pegawai.show', $resident->id)}}" class="btn btn-info btn-sm">Show</a>
-                                
-                                {{-- Form buat hapus data pegawai --}}
-                                <form action ="{{route('admin.pegawai.destroy', $resident->id)}}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                                </form>
+
+                                @if(Auth::user()->email === 'admin@pke.com')
+                                    {{-- Tombol Edit --}}
+                                    <a href="{{route('admin.pegawai.edit', $resident->id)}}" 
+                                    class="btn btn-warning btn-sm">Edit</a>  
+                                    
+                                    {{-- Form buat hapus data pegawai --}}
+                                    <form action ="{{route('admin.pegawai.destroy', $resident->id)}}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                    </form>
+                                @endif
                             </td>
                         </tr>
                         @endforeach

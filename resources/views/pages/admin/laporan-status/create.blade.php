@@ -10,7 +10,7 @@
 <div class="card shadow mb-4">
     <div class="card-header py-3">
         {{-- Nampilin nama pelapor dan judul laporan biar gak salah input --}}
-        <h6 class="m-0 font-weight-bold text-primary">Tambah Data Progress Laporan :  {{$report->pegawai->user->name}} - {{ $report->title}} ( {{ $report->code}} )</h6>
+        <h6 class="m-0 font-weight-bold text-primary">Tambah Data Progress Laporan :  {{$report->pegawai->user->name}} - {{ $report->title}} ( {{ \Carbon\Carbon::parse($report->created_at)->translatedFormat('d F Y') }} )</h6>
     </div>
     <div class="card-body">
         {{-- Form buat simpan status/progress baru --}}

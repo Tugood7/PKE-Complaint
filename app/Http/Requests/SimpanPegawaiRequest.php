@@ -34,6 +34,7 @@ class SimpanPegawaiRequest extends FormRequest
             'position' => 'nullable|string|max:255', // [BARU] Jabatan buat tim PKE
             'bio' => 'nullable|string', // [BARU] Profil singkat
             'is_pke' => 'nullable|boolean', // [BARU] Checklist kalau dia tim PKE
+            'is_leader' => 'nullable|boolean', // [BARU] Checklist kalau dia Kasubag
         ];
     }
 }

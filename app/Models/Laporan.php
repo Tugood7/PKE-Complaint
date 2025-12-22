@@ -28,6 +28,7 @@ class Laporan extends Model
         'address',
         'vicon_room', // [BARU] Buat nampilin di ruang mana rapatnya
         'vicon_link', // [BARU] Buat nampilin link zoom dari teknisi
+        'assigned_to', // [BARU] ID Teknisi yang ditugaskan
     ];
 
     // Hubungan: satu laporan itu pasti punya satu pengirim (pegawai/resident)
@@ -53,5 +54,11 @@ class Laporan extends Model
     public function statusLaporan()
     {
         return $this->hasMany(StatusLaporan::class, 'report_id');
+    }
+
+    // Hubungan: satu laporan bisa ditugaskan ke satu teknisi
+    public function teknisi()
+    {
+        return $this->belongsTo(Pegawai::class, 'assigned_to');
     }
 }

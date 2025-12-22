@@ -12,10 +12,10 @@ use Illuminate\Database\Eloquent\Builder;
 // Ini tempat kita naruh logika buat ngolah data Laporan ke database
 class LaporanRepository implements LaporanRepositoryInterface
 {
-    // Ambil semua data laporan yang ada
+    // Ambil semua data laporan yang ada (Urutkan dari yang terbaru)
     public function ambilSemuaLaporan()
     {
-        return Laporan::all();
+        return Laporan::latest()->get();
     }
 
     // Ambil laporan yang dikirim sama pegawai yang lagi login sekarang
