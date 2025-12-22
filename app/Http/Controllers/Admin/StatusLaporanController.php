@@ -164,4 +164,26 @@ class StatusLaporanController extends Controller
 
         return redirect()->route('admin.laporan.show', $status->report_id);
     }
+
+    // [FITUR KASUBAG] Halaman monitoring semua progres pengerjaan teknisi
+    public function monitor()
+    {
+        $isRoot = auth()->user()->email === 'admin@pke.com';
+        $isLeader = optional(auth()->user()->pegawai)->is_leader;
+
+        // Cek akses: cuma bos (root) atau kasubag (leader) yang boleh liat ini
+        if (!$isRoot && !$isLeader) {
+            Swal::toast('Akses Ditolak: Menu Monitor hanya untuk Pimpinan.', 'error');
+            return redirect()->back();
+        }
+
+        // Ambil semua status pengerjaan, urutkan dari yang paling baru
+        $statusLogs = \App\Models\StatusLaporan::with([
+            'laporan.pegawai.user', // Siapa yang lapor
+            'laporan.teknisi.user', // Siapa yang ngerjain (penerima tugas)
+            'laporan.kategoriLaporan'
+        ])->latest()->paginate(15);
+
+        return view('pages.admin.laporan-status.monitor', compact('statusLogs'));
+    }
 }

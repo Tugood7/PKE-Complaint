@@ -42,6 +42,12 @@ class DaftarController extends Controller
                 return redirect()->back()->withErrors(['email' => 'Waduh, email ini sudah terdaftar dan masih aktif Pak!'])->withInput();
             }
             // Kalau usernya ada di "Tong Sampah" (Soft Deleted), kita hapus permanen saja biar dia bisa daftar ulang!
+            // Tapi jangan lupa hapus juga data profilnya (Pegawai) biar gak nyampah
+            if ($existingUser->pegawai) {
+                // Hapus semua laporan milik dia biar dashboard bersih
+                $existingUser->pegawai->laporan()->forceDelete();
+                $existingUser->pegawai->delete();
+            }
             $existingUser->forceDelete();
         }
 
@@ -81,8 +87,10 @@ class DaftarController extends Controller
             // Suruh sistem kirim email pake template OtpVerificationMail
             Mail::to($user->email)->send(new OtpVerificationMail($otpCode));
         } catch (\Exception $e) {
-            // Kalau internet mati atau SMTP eror, tetep buatin akun tapi kasih tau user suruh lapor IT
-            return redirect()->route('login')->with('error', 'Gagal kirim email OTP, tapi akun sudah dibuat. Silakan hubungi IT Pak!');
+            // Kalau gagal kirim email (misal internet mati), tetep lempar ke halaman OTP
+            // biar user bisa minta kirim ulang nanti atau biar tetep di alur yang bener
+            \Log::error('OTP Mail Error: ' . $e->getMessage() . ' | Code: ' . $otpCode);
+            return redirect()->route('otp.index')->with('warning', 'Akun berhasil dibuat, tapi gagal kirim email OTP (Error: ' . $e->getMessage() . '). Cek log atau hubungi IT Pak!');
         }
 
         // 9. Simpen email user di session sementara buat dipake di halaman input kode

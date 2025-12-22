@@ -16,8 +16,12 @@ class SimpanPegawaiRequest extends FormRequest
             // Nama itu wajib diisi
             'name' => 'required',
             
-            // Email wajib, harus format email, dan belom pernah dipake orang lain
-            'email' => 'required|email|unique:users,email',
+            // Email wajib, harus format email, dan belom pernah dipake orang lain (yg aktif)
+            'email' => [
+                'required', 
+                'email', 
+                \Illuminate\Validation\Rule::unique('users')->whereNull('deleted_at')
+            ],
             
             // Password minimal 8 karakter biar aman
             'password' => 'required|min:8',

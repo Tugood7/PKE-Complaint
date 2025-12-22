@@ -1,7 +1,6 @@
 // Basic Service Worker for PKE Complaint
-const CACHE_NAME = 'pke-cache-v1';
+const CACHE_NAME = 'pke-cache-v2';
 const urlsToCache = [
-    '/',
     '/assets/app/css/style.css',
     '/assets/app/css/bootstrap.css',
     '/assets/admin/img/pke_logo.png'
@@ -17,13 +16,10 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('fetch', event => {
+    // Strategy: Network First, falling back to cache
     event.respondWith(
-        caches.match(event.request)
-            .then(response => {
-                if (response) {
-                    return response;
-                }
-                return fetch(event.request);
-            })
+        fetch(event.request).catch(() => {
+            return caches.match(event.request);
+        })
     );
 });

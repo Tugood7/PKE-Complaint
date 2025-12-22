@@ -80,5 +80,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::resource('/laporan', LaporanAdminController::class);
 
     Route::get('laporan-status/{reportId}/buat', [StatusLaporanController::class, 'create'])->name('laporan-status.create');
+    Route::get('/laporan-monitor', [StatusLaporanController::class, 'monitor'])->name('laporan.monitor');
     Route::resource('/laporan-status', StatusLaporanController::class)->except('create');
 });

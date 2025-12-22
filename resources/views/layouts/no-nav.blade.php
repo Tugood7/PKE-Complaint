@@ -30,7 +30,7 @@
     {{-- Leaflet JS buat peta --}}
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     {{-- Script kustom buat fitur lapor --}}
-    <script src="{{ asset('assets/app/js/take.js') }}"></script>
+    <script src="{{ asset('assets/app/js/take.js') }}?v={{ time() }}"></script>
     <script src="{{ asset('assets/app/js/report.js') }}"></script>
 
     {{-- Tempat buat script tambahan tiap halaman --}}

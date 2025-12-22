@@ -74,10 +74,19 @@ class PegawaiRepository implements PegawaiRepositoryInterface
     {
         $pegawai = $this->ambilPegawaiPakeId($id);
 
-        // Hapus akun loginnya
-        $pegawai->pengguna()->delete();
+        if ($pegawai) {
+            // Hapus akun loginnya secara PERMANEN (Hard Delete)
+            if ($pegawai->pengguna) {
+                $pegawai->pengguna()->forceDelete();
+            }
 
-        // Hapus data profilnya
-        return $pegawai->delete();
+            // Hapus semua laporannya dulu biar dashboard bersih
+            $pegawai->laporan()->forceDelete();
+
+            // Hapus data profilnya secara PERMANEN
+            return $pegawai->forceDelete();
+        }
+
+        return false;
     }
 }

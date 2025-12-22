@@ -29,7 +29,7 @@ class LaporanRepository implements LaporanRepositoryInterface
                             ->from('report_statuses')
                             ->groupBy('report_id');
                     });
-            })->get();
+            })->latest()->get();
     }
 
     // Ambil 5 laporan paling baru buat ditampilin di beranda
@@ -88,7 +88,7 @@ class LaporanRepository implements LaporanRepositoryInterface
     public function ambilLaporanBerdasarkanKategori(string $kategori)
     {
         $dataKategori = KategoriLaporan::where('name', $kategori)->first();
-        return Laporan::where('report_category_id', $dataKategori->id)->get();
+        return Laporan::where('report_category_id', $dataKategori->id)->latest()->get();
     }
 
     // Simpan laporan baru ke database, terus kasih status awal "delivered"
@@ -127,7 +127,7 @@ class LaporanRepository implements LaporanRepositoryInterface
                         ->from('report_statuses')
                         ->groupBy('report_id');
                 });
-        })->get();
+        })->latest()->get();
     }
 
     // [BARU] Ambil laporan milik pegawai tertentu yang ada di kategori tertentu
