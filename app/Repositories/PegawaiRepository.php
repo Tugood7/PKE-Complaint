@@ -40,7 +40,6 @@ class PegawaiRepository implements PegawaiRepositoryInterface
             'role' => $role
         ]);
 
-        // Kasih dia peran sesuai input
         $pengguna->assignRole($role);
 
         // Bikin data profil pegawainya
@@ -60,10 +59,9 @@ class PegawaiRepository implements PegawaiRepositoryInterface
             'role' => $data['role'] ?? $pegawai->pengguna->role,
         ]);
 
-        // Jika role berubah, update juga di Spatie
-        if (isset($data['role'])) {
-            $pegawai->pengguna->syncRoles([$data['role']]);
-        }
+            // Ambil pengguna dan sinkron role
+            $pengguna = $pegawai->pengguna;
+            $pengguna->syncRoles([$data['role']]);
 
         // Trus update data profil pegawainya
         return $pegawai->update($data);

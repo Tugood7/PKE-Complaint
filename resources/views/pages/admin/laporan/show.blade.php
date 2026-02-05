@@ -93,7 +93,21 @@
         <div class="card-body">
             {{-- Tombol nambah status/progress baru buat laporan ini --}}
             <a href="{{route('admin.laporan-status.create', $report->id)}}" class="btn btn-primary mb-3">
-            Tambah Progress</a>
+                <i class="fa fa-plus"></i> Tambah Progress
+            </a>
+
+            {{-- [FITUR BARU] Tombol Berita Acara --}}
+            @if($report->statusLaporan->where('status', 'completed')->count() > 0)
+                @if(!$report->beritaAcara)
+                    <a href="{{ route('admin.berita-acara.create', $report->id) }}" class="btn btn-success mb-3 ms-2">
+                        <i class="fa fa-file-signature"></i> Buat Berita Acara
+                    </a>
+                @else
+                    <a href="{{ route('admin.berita-acara.print', $report->beritaAcara->id) }}" target="_blank" class="btn btn-info mb-3 ms-2 text-white">
+                        <i class="fa fa-print"></i> Cetak / Print BA
+                    </a>
+                @endif
+            @endif
             <div class="table-responsive">
                 <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                     <thead>
@@ -118,7 +132,27 @@
                                     -
                                     @endif
                                 </td>
-                                <td>{{ $status->status }}</td>
+                                <td>
+                                    @switch($status->status)
+                                        @case('delivered')
+                                            <span class="badge badge-info">Diterima</span>
+                                            @break
+                                        @case('progress')
+                                            <span class="badge badge-primary">Sedang Diproses</span>
+                                            @break
+                                        @case('request_buy')
+                                            <span class="badge badge-warning">Permintaan Beli Alat</span>
+                                            @break
+                                        @case('completed')
+                                            <span class="badge badge-success">Selesai</span>
+                                            @break
+                                        @case('rejected')
+                                            <span class="badge badge-danger">Ditolak</span>
+                                            @break
+                                        @default
+                                            <span class="badge badge-secondary">{{ $status->status }}</span>
+                                    @endswitch
+                                </td>
                                 <td>{{ $status->description }}</td>
                                 <td>
                                     {{-- Tombol edit status --}}

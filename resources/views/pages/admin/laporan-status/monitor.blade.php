@@ -67,7 +67,8 @@
                                                     $badgeClass = 'secondary';
                                                     $statusLabel = $log->status;
                                                     if($log->status == 'delivered') { $badgeClass = 'info'; $statusLabel = 'Diterima'; }
-                                                    elseif($log->status == 'progress') { $badgeClass = 'warning'; $statusLabel = 'Diproses'; }
+                                                    elseif($log->status == 'progress') { $badgeClass = 'primary'; $statusLabel = 'Diproses'; }
+                                                    elseif($log->status == 'request_buy') { $badgeClass = 'warning'; $statusLabel = 'Minta Beli Alat'; }
                                                     elseif($log->status == 'completed') { $badgeClass = 'success'; $statusLabel = 'Selesai'; }
                                                     elseif($log->status == 'rejected') { $badgeClass = 'danger'; $statusLabel = 'Ditolak'; }
                                                 @endphp

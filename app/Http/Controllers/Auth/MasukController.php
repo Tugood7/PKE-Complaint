@@ -41,12 +41,21 @@ class MasukController extends Controller
             \Log::info('LOGIN ATTEMPT: ' . $user->email . ' | Verified At: ' . ($user->email_verified_at ?: 'NULL'));
 
             /**
-             * [REVISI] KHUSUS ADMIN GAK PERLU OTP
-             * Kalau yang login itu Admin, kita langsung kasih karpet merah ke Dashboard.
-             * Gak perlu dicek email_verified_at-nya, biar Bapak gampang masuknya.
+             * [REVISI] VALIDASI ROLE YANG LEBIH KUAT
+             * Kita cek pake Spatie hasRole dulu. Kalau di Spatie terdaftar, 
+             * pastikan kolom 'role' di tabel users juga sinkron.
              */
-            if ($user->hasRole('admin') || $user->role === 'admin') {
-                return redirect()->route('admin.dashboard'); // Gass langsung ke halaman Dashboard Admin
+            if ($user->hasRole('admin')) {
+                if ($user->role !== 'admin') {
+                    $user->update(['role' => 'admin']);
+                }
+                return redirect()->route('admin.dashboard');
+            }
+
+            // Fallback kalau Spatie kosong tapi kolom role ada (buat user migrasi)
+            if ($user->role === 'admin') {
+                $user->assignRole('admin');
+                return redirect()->route('admin.dashboard');
             }
 
             /**

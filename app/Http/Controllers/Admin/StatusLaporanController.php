@@ -85,7 +85,10 @@ class StatusLaporanController extends Controller
         // [BARU] Kirim Notifikasi ke User yang buat laporan
         $report = $this->laporanRepository->ambilLaporanPakeId($request->report_id);
         if ($report && $report->pegawai) {
-            $statusText = ($request->status == 'delivered') ? 'Diterima' : (($request->status == 'progress') ? 'Sedang Diproses' : (($request->status == 'completed') ? 'Selesai' : 'Ditolak'));
+            $statusText = ($request->status == 'delivered') ? 'Diterima' : 
+                          (($request->status == 'progress') ? 'Sedang Diproses' : 
+                          (($request->status == 'request_buy') ? 'Permintaan Beli Alat Baru' :
+                          (($request->status == 'completed') ? 'Selesai' : 'Ditolak')));
             
             Notifikasi::create([
                 'user_id' => $report->pegawai->user_id,
@@ -131,7 +134,10 @@ class StatusLaporanController extends Controller
         // [BARU] Kirim Notifikasi Update kalau statusnya berubah
         $report = $this->laporanRepository->ambilLaporanPakeId($request->report_id);
         if (isset($data['status']) && $report && $report->pegawai) {
-            $statusText = ($data['status'] == 'delivered') ? 'Diterima' : (($data['status'] == 'progress') ? 'Sedang Diproses' : (($data['status'] == 'completed') ? 'Selesai' : 'Ditolak'));
+            $statusText = ($data['status'] == 'delivered') ? 'Diterima' : 
+                          (($data['status'] == 'progress') ? 'Sedang Diproses' : 
+                          (($data['status'] == 'request_buy') ? 'Permintaan Beli Alat Baru' :
+                          (($data['status'] == 'completed') ? 'Selesai' : 'Ditolak')));
             
             Notifikasi::create([
                 'user_id' => $report->pegawai->user_id,

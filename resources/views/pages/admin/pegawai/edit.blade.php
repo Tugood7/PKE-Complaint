@@ -13,7 +13,7 @@
     </div>
     <div class="card-body">
         {{-- Form edit data, pake PUT method sesuai standar Laravel --}}
-        <form action="{{route('admin.pegawai.update', $resident->id)}}" method="POST" enctype="multipart/form-data">
+        <form id="edit-pegawai-form" action="{{route('admin.pegawai.update', $resident->id)}}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             <div class="form-group">
@@ -128,8 +128,38 @@
             </div>
             @endif
 
-            <button type="submit" class="btn btn-primary mt-3">Simpan Perubahan</button>
+            <button type="button" onclick="confirmSave()" class="btn btn-primary mt-3">Simpan Perubahan</button>
         </form>
     </div>
 </div>
+@endsection
+
+@section('script')
+<script>
+    function confirmSave() {
+        Swal.fire({
+            title: 'Simpan Perubahan?',
+            text: "Pastikan data yang Anda masukkan sudah benar.",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#4e73df',
+            cancelButtonColor: '#858796',
+            confirmButtonText: '<i class="fa fa-save"></i> Ya, Simpan!',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Menyimpan...',
+                    text: 'Mohon tunggu sebentar.',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+                $('form#edit-pegawai-form').submit();
+            }
+        })
+    }
+</script>
 @endsection

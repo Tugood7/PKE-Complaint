@@ -13,7 +13,7 @@
     </div>
     <div class="card-body">
         {{-- Form edit laporan, pake PUT method --}}
-        <form action="{{route('admin.laporan.update', $report->id)}}" method="POST" enctype="multipart/form-data">
+        <form id="edit-laporan-form" action="{{route('admin.laporan.update', $report->id)}}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             <div class="form-group">
@@ -136,8 +136,38 @@
                     </div>
                 @enderror
             </div>
-            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="button" onclick="confirmSave()" class="btn btn-primary">Submit</button>
         </form>
     </div>
 </div>
+@endsection
+
+@section('script')
+<script>
+    function confirmSave() {
+        Swal.fire({
+            title: 'Simpan Perubahan?',
+            text: "Pastikan data laporan sudah benar.",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#4e73df',
+            cancelButtonColor: '#858796',
+            confirmButtonText: '<i class="fa fa-save"></i> Ya, Simpan!',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Menyimpan...',
+                    text: 'Mohon tunggu sebentar.',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+                $('#edit-laporan-form').submit();
+            }
+        })
+    }
+</script>
 @endsection

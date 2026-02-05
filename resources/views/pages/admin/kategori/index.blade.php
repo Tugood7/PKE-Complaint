@@ -43,10 +43,10 @@
                                 <a href="{{route('admin.kategori.show', $category->id)}}" class="btn btn-info btn-sm">Show</a>
                                 
                                 {{-- Form buat hapus kategori --}}
-                                <form action ="{{route('admin.kategori.destroy', $category->id)}}" method="POST" class="d-inline">
+                                <form id="delete-form-{{ $category->id }}" action ="{{route('admin.kategori.destroy', $category->id)}}" method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                <button type="button" onclick="confirmDelete('{{ $category->id }}')" class="btn btn-danger btn-sm">Delete</button>
                                 </form>
                             </td>
                         </tr>
@@ -57,4 +57,34 @@
         </div>
     </div>
 </div>
+@endsection
+
+@section('script')
+<script>
+    function confirmDelete(id) {
+        Swal.fire({
+            title: 'Apakah Anda Yakin?',
+            text: "Kategori dan data terkait akan dihapus permanen!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e74a3b',
+            cancelButtonColor: '#858796',
+            confirmButtonText: '<i class="fa fa-trash"></i> Ya, Hapus!',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Menghapus...',
+                    text: 'Mohon tunggu sebentar.',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+                document.getElementById('delete-form-' + id).submit();
+            }
+        })
+    }
+</script>
 @endsection

@@ -39,6 +39,9 @@
                     <option value="progress" @if (old('status',$status->status) == 'progress') selected @endif>
                         Progress (Sedang Diproses)
                     </option>
+                    <option value="request_buy" @if (old('status',$status->status) == 'request_buy') selected @endif>
+                        Request Buy (Permintaan Beli Alat Baru)
+                    </option>
                     <option value="completed" @if (old('status',$status->status) == 'completed') selected @endif>
                         Completed (Selesai)
                     </option>

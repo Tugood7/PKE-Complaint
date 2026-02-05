@@ -27,7 +27,7 @@ class BerandaController extends Controller
     // Fungsi utama buat nampilin halaman beranda
     public function index()
     {
-        // Kalau yang masuk itu Admin, lempar dia ke dasbor admin
+        // Kalau yang masuk itu Admin (cek Spatie & Kolom DB)
         if (Auth::user()->hasRole('admin') || Auth::user()->role === 'admin') {
             return redirect()->route('admin.dashboard');
         }

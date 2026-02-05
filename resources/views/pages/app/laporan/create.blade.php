@@ -8,6 +8,23 @@
 
     <p class="text-description">Isi form di bawah ini dengan baik dan benar ya, biar tim teknisi kami bisa langsung gerak cepat nanganin masalahmu!</p>
 
+    {{-- [BARU] Tampilan Pesan Error/Sukses --}}
+    @if(session('error'))
+        <div class="alert alert-danger rounded-4 border-0 shadow-sm mb-4">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="alert alert-danger rounded-4 border-0 shadow-sm mb-4">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     {{-- Form kirim laporan: Pake enctype karena kita mau upload gambar bukti --}}
     <form action="{{ route('report.store') }}" method="POST" class="mt-4" enctype="multipart/form-data">
         @csrf

@@ -45,4 +45,12 @@ class NotifikasiController extends Controller
 
         return redirect()->back();
     }
+
+    // Hapus semua notifikasi user
+    public function deleteAll()
+    {
+        Notifikasi::where('user_id', Auth::id())->delete();
+
+        return redirect()->back()->with('success', 'Semua notifikasi berhasil dihapus.');
+    }
 }

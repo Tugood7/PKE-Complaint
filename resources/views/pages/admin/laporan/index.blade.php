@@ -51,9 +51,9 @@
                                 @endphp
 
                                 @if($isRoot || $isLeader)
-                                    <form action="{{ route('admin.laporan.assign', $report->id) }}" method="POST">
+                                    <form id="assign-form-{{ $report->id }}" action="{{ route('admin.laporan.assign', $report->id) }}" method="POST">
                                         @csrf
-                                        <select name="assigned_to" class="form-control form-control-sm border-primary" onchange="this.form.submit()">
+                                        <select name="assigned_to" class="form-control form-control-sm border-primary" onchange="confirmAssign(this, '{{ $report->id }}')">
                                             <option value="" selected disabled>-- Pilih Teknisi --</option>
                                             @foreach($technicians as $tech)
                                                 <option value="{{ $tech->id }}" {{ $report->assigned_to == $tech->id ? 'selected' : '' }}>
@@ -92,10 +92,10 @@
                                 <a href="{{route('admin.laporan.show', $report->id)}}" class="btn btn-info btn-sm">Show</a>
                                 
                                 {{-- Form buat hapus laporan --}}
-                                <form action ="{{route('admin.laporan.destroy', $report->id)}}" method="POST" class="d-inline">
+                                <form id="delete-form-{{ $report->id }}" action ="{{route('admin.laporan.destroy', $report->id)}}" method="POST" class="d-inline">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                <button type="button" onclick="confirmDelete('{{ $report->id }}')" class="btn btn-danger btn-sm">Delete</button>
                                 </form>
                             </td>
                         </tr>
@@ -105,4 +105,64 @@
             </div>
         </div>
     </div>
+@endsection
+
+@section('script')
+<script>
+    function confirmDelete(id) {
+        Swal.fire({
+            title: 'Apakah Anda Yakin?',
+            text: "Laporan dan data terkait akan dihapus permanen!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e74a3b',
+            cancelButtonColor: '#858796',
+            confirmButtonText: '<i class="fa fa-trash"></i> Ya, Hapus!',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Menghapus...',
+                    text: 'Mohon tunggu sebentar.',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+                document.getElementById('delete-form-' + id).submit();
+            }
+        })
+    }
+    function confirmAssign(selectElement, reportId) {
+        const technicianName = selectElement.options[selectElement.selectedIndex].text;
+        
+        Swal.fire({
+            title: 'Tugaskan Teknisi?',
+            html: `Apakah Anda yakin ingin menugaskan <b>${technicianName}</b> untuk laporan ini?`,
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#4e73df',
+            cancelButtonColor: '#858796',
+            confirmButtonText: '<i class="fa fa-check"></i> Ya, Tugaskan!',
+            cancelButtonText: 'Batal',
+            reverseButtons: true
+        }).then((result) => {
+            if (result.isConfirmed) {
+                Swal.fire({
+                    title: 'Menugaskan...',
+                    text: 'Mohon tunggu sebentar.',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+                document.getElementById('assign-form-' + reportId).submit();
+            } else {
+                // Reset select ke nilai sebelumnya jika dibatalkan
+                location.reload(); 
+            }
+        })
+    }
+</script>
 @endsection

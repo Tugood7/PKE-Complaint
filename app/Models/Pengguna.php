@@ -17,6 +17,8 @@ class Pengguna extends Authenticatable
     // SoftDeletes: biar kalau dihapus masuk tong sampah dulu
     use HasFactory, Notifiable, HasRoles, SoftDeletes;
 
+    protected $guard_name = 'web';
+
     // Nama tabel aslinya di database tetap 'users' ya
     protected $table = 'users';
 

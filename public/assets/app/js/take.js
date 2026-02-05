@@ -21,7 +21,7 @@ function startCamera(facingMode) {
 
     // [PENTING] Cek apakah koneksi aman (HTTPS)
     if (!window.isSecureContext) {
-        alert("Waduh Pak, browser memblokir kamera karena koneksi tidak aman (bukan HTTPS). Gunakan Link yang ada 'https'-nya atau Ngrok ya!");
+        alert("Waduh Pak, browser memblokir kamera karena koneksi tidak aman (bukan HTTPS). Gunakan Link yang ada 'https'-nya ya!");
         return;
     }
 

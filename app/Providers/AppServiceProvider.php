@@ -19,11 +19,15 @@ class AppServiceProvider extends ServiceProvider
      * Bootstrap any application services.
      */
     public function boot(): void
-    {
-        // [FITUR NGROK] Biar CSS & JS kebaca kalau pake Link Tunnel/Ngrok
-        if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https') {
-            URL::forceScheme('https');
+    {   
+        if (str_contains(request()->url(), 'ngrok-free.app')) {
+            \URL::forceScheme('https');
         }
+        // [BARU] Deteksi HTTPS lebih kuat agar CSS/JS/Gambar terbaca dengan benar di hosting
+        // if (isset($_SERVER['HTTPS']) && ($_SERVER['HTTPS'] == 'on' || $_SERVER['HTTPS'] == 1) ||
+        //     isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https') {
+        //     URL::forceScheme('https');
+        // }
 
         // Bagikan jumlah notifikasi yang belum dibaca ke semua view
         view()->composer('*', function ($view) {

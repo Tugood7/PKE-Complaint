@@ -70,6 +70,14 @@
         </a>
     </li>
 
+    {{-- [FITUR BARU] Menu Berita Acara Terpisah --}}
+    <li class="nav-item {{ request()->is('admin/berita-acara*') ? 'active' : '' }}">
+        <a class="nav-link py-3" href="{{ route('admin.berita-acara.index') }}">
+            <i class="fas fa-fw fa-file-contract text-info"></i>
+            <span style="font-size: 0.85rem; font-weight: 600;">Berita Acara</span>
+        </a>
+    </li>
+
     @php
         $isRoot = Auth::user()->email === 'admin@pke.com';
         $isLeader = optional(Auth::user()->pegawai)->is_leader;

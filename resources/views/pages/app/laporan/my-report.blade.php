@@ -36,44 +36,44 @@
                 <div class="d-flex flex-column gap-3 mt-3">
                     {{-- Kita looping laporannya satu-satu --}}
                     @forelse ($reports as $report)
-                <div class="card card-report border-0 shadow-none">
+                <div class="card card-report border-0">
                     <a href="{{ route('report.show', $report->code) }}" class="text-decoration-none text-dark">
-                        <div class="card-body p-0">
-                            {{-- Foto laporan (Disesuaikan buat Vicon biar gak jelek) --}}
-                            <div class="card-report-image position-relative mb-2">
-                                @if($report->kategoriLaporan->name === 'Vicon')
-                                    <div class="w-100 d-flex align-items-center justify-content-center shadow-sm rounded-3" 
-                                         style="background: linear-gradient(135deg, #16752B 0%, #045d17 100%); height: 200px;">
-                                        <i class="fa-solid fa-video text-white fa-4x opacity-50"></i>
-                                    </div>
-                                @else
-                                    <img src="{{ asset('storage/' . $report->image) }}" alt="" class="w-100 h-auto rounded-3" style="object-fit: cover; height: 200px;">
-                                @endif
-                                
-                                {{-- Nampilin status pake label --}}
-                                @if ($report->statusLaporan->last()->status == 'delivered')
-                                    <div class="badge-status accepted">Diterima</div>
-                                @endif
-                                @if ($report->statusLaporan->last()->status == 'progress')
-                                    <div class="badge-status on-process">Diproses</div>
-                                @endif
-                                @if ($report->statusLaporan->last()->status == 'completed')
-                                    <div class="badge-status done">Selesai</div>
-                                @endif
-                                @if ($report->statusLaporan->last()->status == 'rejected')
-                                    <div class="badge-status rejected" style="background-color: #FF0000">Ditolak</div>
-                                @endif
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-end mb-2">
-                                <div class="d-flex align-items-center">
-                                    {{-- Lokasi laporannya (dipotong dikit) --}}
-                                    <img src="{{ asset('assets/app/images/icons/MapPin.png') }}" alt="map pin" class="icon me-2">
-                                    <p class="text-primary city">{{\Str::substr($report->address, 0, 25)}}.....</p>
+                        <div class="card-report-image position-relative">
+                            @if($report->kategoriLaporan->name === 'Vicon')
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center" 
+                                     style="background: linear-gradient(135deg, #16752B 0%, #045d17 100%);">
+                                    <i class="fa-solid fa-video text-white fa-3x opacity-50"></i>
                                 </div>
-                                <p class="text-secondary date">{{\Carbon\Carbon::parse($report->created_at)->format('d M Y H:i')}}</p>
-                            </div>
+                            @elseif($report->image)
+                                <img src="{{ asset('storage/' . $report->image) }}" alt="">
+                            @else
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-light">
+                                    <i class="fa-solid fa-image text-muted fa-3x opacity-25"></i>
+                                </div>
+                            @endif
+                            
+                            {{-- Status Badge --}}
+                            @php
+                                $status = $report->statusLaporan->last()->status;
+                                $statusName = [
+                                    'delivered' => 'Diterima',
+                                    'progress' => 'Diproses',
+                                    'completed' => 'Selesai',
+                                    'rejected' => 'Ditolak'
+                                ][$status] ?? $status;
+                            @endphp
+                            <div class="badge-status {{ $status }}">{{ $statusName }}</div>
+                        </div>
 
+                        <div class="card-body p-0 mt-2">
+                             <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="city">
+                                    <i class="fa-solid fa-location-dot me-1"></i> {{\Str::limit($report->address, 20)}}
+                                </span>
+                                <span class="date">
+                                    <i class="fa-regular fa-calendar-days me-1"></i> {{\Carbon\Carbon::parse($report->created_at)->translatedFormat('d M Y')}}
+                                </span>
+                            </div>
                             <h1 class="card-title">{{$report->title}}</h1>
                         </div>
                     </a>

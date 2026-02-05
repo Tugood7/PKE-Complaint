@@ -61,4 +61,10 @@ class Laporan extends Model
     {
         return $this->belongsTo(Pegawai::class, 'assigned_to');
     }
+
+    // [BARU] Hubungan: satu laporan cuma punya satu Berita Acara
+    public function beritaAcara()
+    {
+        return $this->hasOne(BeritaAcara::class, 'report_id');
+    }
 }
